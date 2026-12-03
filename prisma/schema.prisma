@@ -1,0 +1,98 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  STUDENT
+}
+
+model User {
+  id            String         @id @default(cuid())
+  email         String         @unique
+  name          String
+  passwordHash  String
+  role          Role           @default(STUDENT)
+  createdAt     DateTime       @default(now())
+  testAttempts  TestAttempt[]
+}
+
+model Chapter {
+  id          String          @id @default(cuid())
+  title       String
+  description String?
+  order       Int             @default(0)
+  createdAt   DateTime        @default(now())
+  theoryBlocks TheoryBlock[]
+  practiceBlocks PracticeBlock[]
+  tests       Test[]
+}
+
+model TheoryBlock {
+  id        String   @id @default(cuid())
+  chapterId String
+  chapter   Chapter  @relation(fields: [chapterId], references: [id], onDelete: Cascade)
+  title     String
+  content   String   // Markdown
+  order     Int      @default(0)
+  sources   Json?    // массив ссылок [{title, url}]
+}
+
+model PracticeBlock {
+  id          String   @id @default(cuid())
+  chapterId   String
+  chapter     Chapter  @relation(fields: [chapterId], references: [id], onDelete: Cascade)
+  title       String
+  goal        String?  // цель работы
+  steps       Json     // массив шагов [{title?, text}]
+  order       Int      @default(0)
+  sources     Json?
+}
+
+model Test {
+  id          String   @id @default(cuid())
+  chapterId   String
+  chapter     Chapter  @relation(fields: [chapterId], references: [id], onDelete: Cascade)
+  title       String
+  description String?
+  passScore   Int      @default(60) // проходной балл в %
+  order       Int      @default(0)
+  questions   Question[]
+  attempts    TestAttempt[]
+}
+
+model Question {
+  id        String   @id @default(cuid())
+  testId    String
+  test      Test     @relation(fields: [testId], references: [id], onDelete: Cascade)
+  text      String
+  order     Int      @default(0)
+  options   Option[]
+}
+
+model Option {
+  id         String   @id @default(cuid())
+  questionId String
+  question   Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  text       String
+  isCorrect  Boolean  @default(false)
+  order      Int      @default(0)
+}
+
+model TestAttempt {
+  id         String   @id @default(cuid())
+  testId     String
+  test       Test     @relation(fields: [testId], references: [id], onDelete: Cascade)
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  score      Int      // правильных ответов
+  total      Int
+  percent    Float
+  passed     Boolean
+  createdAt  DateTime @default(now())
+}
