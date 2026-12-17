@@ -82,7 +82,6 @@ export default async function AdminChapterPage({ params }: Props) {
               title: b.title,
               content: b.content,
               order: b.order,
-              sources: b.sources,
             }}
           />
         ))}
@@ -105,7 +104,6 @@ export default async function AdminChapterPage({ params }: Props) {
               goal: p.goal ?? "",
               steps: p.steps,
               order: p.order,
-              sources: p.sources,
             }}
           />
         ))}

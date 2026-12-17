@@ -8,29 +8,6 @@ export const dynamic = "force-dynamic";
 
 type Props = { params: Promise<{ id: string }> };
 
-const sourcesBlock = (sources: unknown) =>
-  Array.isArray(sources) && sources.length > 0 ? (
-    <div className="mt-4 border-2 border-ink-900 bg-ink-50 px-4 py-3">
-      <p className="mb-1 font-mono text-xs font-bold uppercase tracking-wide text-ink-500">
-        Источники:
-      </p>
-      <ul className="list-inside list-disc space-y-1 text-sm">
-        {(sources as { title: string; url: string }[]).map((s, i) => (
-          <li key={i}>
-            <a
-              href={s.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-brand-700 underline decoration-2 underline-offset-2 hover:bg-accent-200"
-            >
-              {s.title}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </div>
-  ) : null;
-
 const sectionTitle =
   "flex items-center gap-3 border-b-4 border-ink-900 pb-2 font-display text-xl font-bold uppercase tracking-wide text-ink-900";
 const sq = (cls: string) => `h-4 w-4 border-2 border-ink-900 ${cls}`;
@@ -110,7 +87,6 @@ export default async function ChapterPage({ params }: Props) {
               {b.title}
             </h3>
             <Markdown>{b.content}</Markdown>
-            {sourcesBlock(b.sources)}
           </article>
         ))}
       </section>
@@ -145,7 +121,6 @@ export default async function ChapterPage({ params }: Props) {
                 ))}
               </ol>
             )}
-            {sourcesBlock(p.sources)}
           </article>
         ))}
       </section>

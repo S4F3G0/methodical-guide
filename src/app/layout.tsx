@@ -19,8 +19,9 @@ const unbounded = Unbounded({
 });
 
 export const metadata: Metadata = {
-  title: "Методическое пособие",
-  description: "Электронное методическое пособие",
+  title: "ЭМТ по Adobe Photoshop",
+  description:
+    "Электронное методическое пособие по Adobe Photoshop: теория, практические работы и контрольные тесты",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -35,7 +36,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <footer className="mt-8 border-t-4 border-ink-900 bg-ink-900 py-5 text-center text-xs font-semibold uppercase tracking-widest text-ink-100">
-          Методическое пособие — теория, практика и контрольные тесты
+          ЭМТ по Adobe Photoshop — теория, практика и контрольные тесты
         </footer>
       </body>
     </html>

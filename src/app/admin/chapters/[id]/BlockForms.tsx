@@ -8,14 +8,13 @@ import {
   deletePracticeBlockAction,
   type ActionResult,
 } from "@/lib/actions/chapters";
-import { sourcesToText, stepsToText } from "@/lib/content-utils";
+import { stepsToText } from "@/lib/content-utils";
 
 type TheoryBlock = {
   id: string;
   title: string;
   content: string;
   order: number;
-  sources: unknown;
 };
 
 type PracticeBlock = {
@@ -24,7 +23,6 @@ type PracticeBlock = {
   goal: string | null;
   steps: unknown;
   order: number;
-  sources: unknown;
 };
 
 const inputCls =
@@ -77,7 +75,6 @@ export function BlockForms({
 
   const title = block?.title ?? "";
   const order = block?.order ?? 0;
-  const sourcesText = sourcesToText(block?.sources);
 
   if (!open) {
     return (
@@ -151,18 +148,6 @@ export function BlockForms({
             </div>
           </>
         )}
-
-        <div>
-          <label className={labelCls}>
-            Источники (каждая строка: Название | https://url)
-          </label>
-          <textarea
-            name="sources"
-            rows={3}
-            defaultValue={sourcesText}
-            className={`${inputCls} font-mono text-xs`}
-          />
-        </div>
 
         <div className="flex items-center gap-3">
           <button type="submit" disabled={pending} className={btnPrimary}>

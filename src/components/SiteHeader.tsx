@@ -26,7 +26,7 @@ export async function SiteHeader() {
               М
             </span>
             <span className="hidden font-display text-base font-bold uppercase tracking-wide text-ink-900 sm:inline">
-              Методичка
+              ЭМТ·PS
             </span>
           </Link>
 

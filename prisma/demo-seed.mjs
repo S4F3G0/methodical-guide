@@ -27,9 +27,7 @@ async function main() {
 ## Краткий конспект
 
 Растровое изображение — это сетка пикселей. При масштабировании растр теряет качество, но позволяет работать с фотографиями.`,
-            sources: [
-              { title: "Adobe Help — инструменты", url: "https://helpx.adobe.com/ru/photoshop/using/tools.html" },
-            ],
+            sources: [],
           },
         ],
       },

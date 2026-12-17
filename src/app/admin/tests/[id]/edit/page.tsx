@@ -28,11 +28,19 @@ export default async function EditTestPage({ params }: Props) {
     description: test.description ?? "",
     passScore: test.passScore,
     questions: test.questions.map((q) => ({
+      type: q.type,
       text: q.text,
       options: q.options.map((o) => ({
         text: o.text,
         isCorrect: o.isCorrect,
       })),
+      pairs: (Array.isArray(q.pairs) ? q.pairs : []) as {
+        left: string;
+        right: string;
+      }[],
+      acceptedAnswers: (Array.isArray(q.acceptedAnswers)
+        ? q.acceptedAnswers
+        : []) as string[],
     })),
   };
 

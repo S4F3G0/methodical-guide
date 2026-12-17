@@ -58,11 +58,11 @@ export default async function HomePage() {
           Учебник / 2026
         </span>
         <h1 className="font-display max-w-2xl text-3xl font-bold uppercase leading-tight tracking-wide sm:text-5xl">
-          Электронное методическое пособие
+          ЭМТ по Adobe Photoshop
         </h1>
         <p className="mt-4 max-w-xl font-mono text-[15px] text-brand-100">
-          {"//"} теория, практические работы и автоматические контрольные тесты.
-          Материалы открыты для всех.
+          {"//"} электронное методическое пособие: теория, практические работы и
+          автоматические контрольные тесты. Материалы открыты для всех.
         </p>
         <div className="mt-7 flex flex-wrap gap-4">
           <Link href="/theory" className={btnPrimary}>
